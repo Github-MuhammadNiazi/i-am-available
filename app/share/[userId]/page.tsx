@@ -1,5 +1,5 @@
 import { createServerSupabaseClient } from '@/lib/supabase.server'
-import Calendar from 'react-calendar'
+import PublicCalendar from '@/components/PublicCalendar'
 import { format, isAfter } from 'date-fns'
 import 'react-calendar/dist/Calendar.css'
 
@@ -40,18 +40,7 @@ export default async function SharePage({
     .order('date', { ascending: true })
 
   const unavailableDates = availability?.filter(a => !a.is_available) || []
-
-  const tileClassName = ({ date, view }: { date: Date; view: string }) => {
-    if (view === 'month') {
-      const dateStr = format(date, 'yyyy-MM-dd')
-      const isUnavailable = unavailableDates.some(a => a.date === dateStr)
-      
-      if (isUnavailable) {
-        return 'bg-red-100 text-red-800 font-bold'
-      }
-    }
-    return ''
-  }
+  const unavailableDateStrings = unavailableDates.map(a => a.date)
 
   const formatPhone = (phone: string) => {
     const cleaned = phone.replace(/\D/g, '')
@@ -81,12 +70,7 @@ export default async function SharePage({
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2">
-                <Calendar
-                  value={new Date()}
-                  tileClassName={tileClassName}
-                  minDate={new Date()}
-                  className="w-full border-0"
-                />
+                <PublicCalendar unavailableDates={unavailableDateStrings} />
                 <div className="mt-6 p-4 bg-gray-50 rounded-lg">
                   <h3 className="font-semibold mb-2">Legend:</h3>
                   <div className="flex items-center space-x-4">

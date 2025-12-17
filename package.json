@@ -15,7 +15,8 @@
     "next": "16.0.10",
     "react": "19.2.1",
     "react-calendar": "^6.0.0",
-    "react-dom": "19.2.1"
+    "react-dom": "19.2.1",
+    "libphonenumber-js": "^1.10.26"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
